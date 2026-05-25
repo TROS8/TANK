@@ -1,0 +1,65 @@
+[
+  {
+    "name": "caso_base_cumple",
+    "input": {
+      "beam_type": "coronacion",
+      "span_m": 6.0,
+      "section_b_m": 0.3,
+      "section_h_m": 0.5,
+      "f_c_mpa": 28.0,
+      "fy_mpa": 420.0,
+      "cover_top_m": 0.05,
+      "cover_bottom_m": 0.05,
+      "support_condition": "continua",
+      "exposure": "normal",
+      "has_waterstop_at_joint": true,
+      "tie_to_wall": true,
+      "wall_line_load_kn_m": 25.0,
+      "superimposed_line_load_kn_m": 5.0,
+      "joint_type": "construccion",
+      "norm_preset": "ACI_BASE"
+    }
+  },
+  {
+    "name": "falla_recubrimiento_quimico",
+    "input": {
+      "beam_type": "coronacion",
+      "span_m": 6.0,
+      "section_b_m": 0.3,
+      "section_h_m": 0.5,
+      "f_c_mpa": 28.0,
+      "fy_mpa": 420.0,
+      "cover_top_m": 0.03,
+      "cover_bottom_m": 0.03,
+      "support_condition": "continua",
+      "exposure": "quimica",
+      "has_waterstop_at_joint": false,
+      "tie_to_wall": true,
+      "wall_line_load_kn_m": 25.0,
+      "superimposed_line_load_kn_m": 5.0,
+      "joint_type": "expansion",
+      "norm_preset": "ACI_BASE"
+    }
+  },
+  {
+    "name": "falla_cortante",
+    "input": {
+      "beam_type": "coronacion",
+      "span_m": 8.0,
+      "section_b_m": 0.25,
+      "section_h_m": 0.3,
+      "f_c_mpa": 21.0,
+      "fy_mpa": 420.0,
+      "cover_top_m": 0.05,
+      "cover_bottom_m": 0.05,
+      "support_condition": "simple",
+      "exposure": "normal",
+      "has_waterstop_at_joint": true,
+      "tie_to_wall": true,
+      "wall_line_load_kn_m": 65.0,
+      "superimposed_line_load_kn_m": 25.0,
+      "joint_type": "construccion",
+      "norm_preset": "ACI_BASE"
+    }
+  }
+]

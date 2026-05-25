@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muro Tank - Evaluador</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260525-redesign11" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar-panel">
+      <section class="hero">
+        <h1>Evaluador De Muro Estructural</h1>
+        <p>Flujo conectado al motor tecnico real (resistencia, servicio y durabilidad).</p>
+      </section>
+
+      <section class="card quick-flow-card">
+        <h2>Semaforo Por Modulo</h2>
+        <div class="module-traffic">
+          <div id="module-traffic-grid"></div>
+        </div>
+      </section>
+
+      <section class="card form-card collapsible-form" data-collapsible="wall">
+        <div class="card-title-row">
+          <h2>Datos Del Muro</h2>
+          <button type="button" class="card-toggle-btn" aria-expanded="true">Ocultar</button>
+        </div>
+        <form id="wall-form">
+          <div class="grid">
+            <label>Altura muro (m)<input name="wall_height_m" type="number" step="0.01" value="2.6" required /></label>
+            <label>Altura agua max (m)<input name="water_height_max_m" type="number" step="0.01" value="2.2" required /></label>
+            <label>Altura agua min (m)<input name="water_height_min_m" type="number" step="0.01" value="0.0" required /></label>
+            <label>Longitud pano (m)<input name="panel_length_m" type="number" step="0.01" value="5.0" required /></label>
+            <label>Espesor (m)<input name="thickness_m" type="number" step="0.01" value="0.30" required /></label>
+            <label>f'c (MPa)<input name="f_c_mpa" type="number" step="0.1" value="28.0" required /></label>
+            <label>fy (MPa)<input name="fy_mpa" type="number" step="0.1" value="420.0" required /></label>
+            <label>Recubr. interior (m)<input name="cover_inner_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Recubr. exterior (m)<input name="cover_outer_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Nivel freatico ext (m)<input name="ext_groundwater_height_m" type="number" step="0.01" value="0.0" required /></label>
+            <label>Sobrecarga (kPa)<input name="surcharge_kpa" type="number" step="0.1" value="0.0" required /></label>
+            <label>Separacion juntas (m)<input name="joint_spacing_m" type="number" step="0.01" value="4.0" required /></label>
+            <label>Cortinas muro 2D
+              <select name="draw_wall_curtains_2d">
+                <option value="2" selected>Doble (2 caras)</option>
+                <option value="1">Simple (1 cara)</option>
+              </select>
+            </label>
+            <label>Paso puntos muro 2D (m)
+              <input name="draw_wall_point_spacing_m" type="number" step="0.01" min="0.05" value="0.15" />
+            </label>
+            <label>Perfil retorno esquina
+              <select name="draw_corner_return_profile">
+                <option value="obra" selected>Obra (mas marcado)</option>
+                <option value="conservador">Conservador (mas sobrio)</option>
+              </select>
+            </label>
+            <label>Modo grafico 2D
+              <select name="draw_reference_mode">
+                <option value="referencia_exacta" selected>Referencia exacta</option>
+                <option value="normal">Normal</option>
+              </select>
+            </label>
+            <label>M3 visible por esquina
+              <select name="draw_corner_m3_visible_per_corner">
+                <option value="1">1 barra</option>
+                <option value="2">2 barras</option>
+                <option value="3" selected>3 barras</option>
+                <option value="4">4 barras</option>
+                <option value="5">5 barras</option>
+              </select>
+            </label>
+            <label>Pata M3 esquina (m)
+              <input name="draw_corner_m3_leg_m" type="number" step="0.01" min="0.10" value="0.30" />
+            </label>
+            <label>Norma
+              <select name="norm_preset">
+                <option value="ACI_BASE">ACI_BASE</option>
+                <option value="ACI_TECH">ACI_TECH</option>
+                <option value="ACI_SEVERO">ACI_SEVERO</option>
+                <option value="ACI_QUIMICO">ACI_QUIMICO</option>
+              </select>
+            </label>
+            <label>Apoyo superior
+              <select name="top_support">
+                <option value="libre">Libre</option>
+                <option value="articulado">Articulado</option>
+                <option value="empotrado">Empotrado</option>
+              </select>
+            </label>
+            <label>Exposicion
+              <select name="exposure">
+                <option value="normal">Normal</option>
+                <option value="sulfatos">Sulfatos</option>
+                <option value="quimica">Quimica</option>
+              </select>
+            </label>
+            <label>Tipo junta
+              <select name="joint_type">
+                <option value="construccion">Construccion</option>
+                <option value="expansion">Expansion</option>
+              </select>
+            </label>
+            <label>Ka suelo (override)
+              <input name="ka_soil_override" type="number" step="0.01" min="0.10" max="0.90" placeholder="Auto por norma" />
+            </label>
+            <label>Gamma suelo seco (kN/m3)
+              <input name="gamma_soil_dry_kn_m3_override" type="number" step="0.1" min="1" placeholder="Auto por norma" />
+            </label>
+            <label>Gamma suelo saturado (kN/m3)
+              <input name="gamma_soil_sat_kn_m3_override" type="number" step="0.1" min="1" placeholder="Auto por norma" />
+            </label>
+            <label>w limite servicio (mm)
+              <input name="service_crack_width_limit_mm_override" type="number" step="0.001" min="0.001" placeholder="Auto por exposicion" />
+            </label>
+            <label>fs limite servicio (MPa)
+              <input name="service_max_steel_stress_mpa_override" type="number" step="1" min="1" placeholder="Auto por norma" />
+            </label>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" name="has_lateral_fill" checked /> Relleno lateral</label>
+            <label><input type="checkbox" name="has_surcharge" /> Considerar sobrecarga</label>
+            <label><input type="checkbox" name="has_waterstop" checked /> Waterstop</label>
+          </div>
+        </form>
+      </section>
+
+      <section class="card form-card collapsible-form is-collapsed" data-collapsible="slab">
+        <div class="card-title-row">
+          <h2>Losa De Fondo (M17)</h2>
+          <button type="button" class="card-toggle-btn" aria-expanded="false">Mostrar</button>
+        </div>
+        <form id="slab-form">
+          <div class="grid">
+            <label>Luz X (m)<input name="span_x_m" type="number" step="0.01" value="5.0" required /></label>
+            <label>Luz Y (m)<input name="span_y_m" type="number" step="0.01" value="4.0" required /></label>
+            <label>Espesor (m)<input name="thickness_m" type="number" step="0.01" value="0.30" required /></label>
+            <label>f'c (MPa)<input name="f_c_mpa" type="number" step="0.1" value="28.0" required /></label>
+            <label>fy (MPa)<input name="fy_mpa" type="number" step="0.1" value="420.0" required /></label>
+            <label>Recubr. inf (m)<input name="cover_bottom_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Recubr. sup (m)<input name="cover_top_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Altura agua (m)<input name="water_height_m" type="number" step="0.01" value="2.0" required /></label>
+            <label>Subrasante (kPa)<input name="subgrade_kpa" type="number" step="0.1" value="15" required /></label>
+            <label>Norma
+              <select name="norm_preset">
+                <option value="ACI_BASE">ACI_BASE</option>
+                <option value="ACI_TECH">ACI_TECH</option>
+                <option value="ACI_SEVERO">ACI_SEVERO</option>
+                <option value="ACI_QUIMICO">ACI_QUIMICO</option>
+              </select>
+            </label>
+            <label>Suelo
+              <select name="soil_condition">
+                <option value="normal">Normal</option>
+                <option value="blando">Blando</option>
+                <option value="rigido">Rigido</option>
+              </select>
+            </label>
+          </div>
+        </form>
+        <div id="slab-summary" class="summary-box">Aun sin evaluacion de losa.</div>
+      </section>
+
+      <section class="card form-card collapsible-form is-collapsed" data-collapsible="roof">
+        <div class="card-title-row">
+          <h2>Tapa (M18)</h2>
+          <button type="button" class="card-toggle-btn" aria-expanded="false">Mostrar</button>
+        </div>
+        <form id="roof-form">
+          <div class="grid">
+            <label>Luz X (m)<input name="span_x_m" type="number" step="0.01" value="5.0" required /></label>
+            <label>Luz Y (m)<input name="span_y_m" type="number" step="0.01" value="4.0" required /></label>
+            <label>Espesor (m)<input name="thickness_m" type="number" step="0.01" value="0.20" required /></label>
+            <label>f'c (MPa)<input name="f_c_mpa" type="number" step="0.1" value="28.0" required /></label>
+            <label>fy (MPa)<input name="fy_mpa" type="number" step="0.1" value="420.0" required /></label>
+            <label>Recubr. sup (m)<input name="cover_top_m" type="number" step="0.001" value="0.04" required /></label>
+            <label>Recubr. inf (m)<input name="cover_bottom_m" type="number" step="0.001" value="0.04" required /></label>
+            <label>Carga viva (kPa)<input name="live_load_kpa" type="number" step="0.1" value="1.5" required /></label>
+            <label>Carga muerta add (kPa)<input name="superimposed_dead_kpa" type="number" step="0.1" value="1.0" required /></label>
+            <label>Norma
+              <select name="norm_preset">
+                <option value="ACI_BASE">ACI_BASE</option>
+                <option value="ACI_TECH">ACI_TECH</option>
+                <option value="ACI_SEVERO">ACI_SEVERO</option>
+                <option value="ACI_QUIMICO">ACI_QUIMICO</option>
+              </select>
+            </label>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" name="support_fixed" /> Borde superior empotrado</label>
+            <label><input type="checkbox" name="show_roof_on_drawings" checked /> Mostrar tapa en planos</label>
+          </div>
+        </form>
+        <div id="roof-summary" class="summary-box">Aun sin evaluacion de tapa.</div>
+      </section>
+
+      <section class="card form-card collapsible-form is-collapsed" data-collapsible="beam">
+        <div class="card-title-row">
+          <h2>Viga Integrada (M26)</h2>
+          <button type="button" class="card-toggle-btn" aria-expanded="false">Mostrar</button>
+        </div>
+        <form id="beam-form" action="javascript:void(0);" onsubmit="return false;">
+          <div class="grid">
+            <label>Tipo de viga
+              <select name="beam_type">
+                <option value="coronacion">Coronacion</option>
+                <option value="basal">Basal</option>
+                <option value="intermedia">Intermedia</option>
+              </select>
+            </label>
+            <label>Luz (m)<input name="span_m" type="number" step="0.01" value="5.0" required /></label>
+            <label>Ancho b (m)<input name="section_b_m" type="number" step="0.01" value="0.40" required /></label>
+            <label>Peralte h (m)<input name="section_h_m" type="number" step="0.01" value="0.70" required /></label>
+            <label>f'c (MPa)<input name="f_c_mpa" type="number" step="0.1" value="35.0" required /></label>
+            <label>fy (MPa)<input name="fy_mpa" type="number" step="0.1" value="420.0" required /></label>
+            <label>Recubr. sup (m)<input name="cover_top_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Recubr. inf (m)<input name="cover_bottom_m" type="number" step="0.001" value="0.05" required /></label>
+            <label>Apoyo
+              <select name="support_condition">
+                <option value="simple">Simple</option>
+                <option value="continua">Continua</option>
+                <option value="empotrada" selected>Empotrada</option>
+              </select>
+            </label>
+            <label>Exposicion
+              <select name="exposure">
+                <option value="normal">Normal</option>
+                <option value="sulfatos">Sulfatos</option>
+                <option value="quimica">Quimica</option>
+              </select>
+            </label>
+            <label>Tipo junta
+              <select name="joint_type">
+                <option value="construccion">Construccion</option>
+                <option value="expansion">Expansion</option>
+              </select>
+            </label>
+            <label>Carga muro (kN/m)<input name="wall_line_load_kn_m" type="number" step="0.1" value="0.0" required /></label>
+            <label>Carga adicional (kN/m)<input name="superimposed_line_load_kn_m" type="number" step="0.1" value="1.0" required /></label>
+            <label>Norma
+              <select name="norm_preset">
+                <option value="ACI_BASE">ACI_BASE</option>
+                <option value="ACI_TECH">ACI_TECH</option>
+                <option value="ACI_SEVERO">ACI_SEVERO</option>
+                <option value="ACI_QUIMICO">ACI_QUIMICO</option>
+              </select>
+            </label>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" name="has_waterstop_at_joint" checked /> Waterstop en junta</label>
+            <label><input type="checkbox" name="tie_to_wall" checked /> Atada al muro</label>
+            <label><input type="checkbox" name="show_beam_on_drawings" checked /> Mostrar viga en planos</label>
+          </div>
+        </form>
+        <p class="form-note">La viga se evalua automaticamente con cada cambio.</p>
+        <div class="status-row" id="beam-status-row"></div>
+        <div id="beam-issues" class="issues hidden"></div>
+        <div id="beam-recs" class="recs hidden"></div>
+        <div id="beam-summary" class="summary-box">Aun sin evaluacion de viga.</div>
+      </section>
+      </aside>
+
+      <section class="workspace-panel">
+
+      <section class="card visual-hub">
+        <h2>Vistas En Vivo 2D/3D</h2>
+        <div class="visual-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="Modo de vista">
+            <button class="mode-tab-btn active-tab" type="button" data-visual-mode="2d">Vista 2D</button>
+            <button class="mode-tab-btn" type="button" data-visual-mode="3d">Vista 3D</button>
+            <button class="mode-tab-btn" type="button" data-visual-mode="results">Resultados</button>
+          </div>
+        </div>
+        <div class="visual-stack">
+          <article class="visual-card visual-pane active-pane" data-visual-pane="2d">
+            <div class="visual-head">
+              <h3>Planos 2D</h3>
+            </div>
+            <div class="actions">
+              <button type="button" class="project-view-tab-btn" data-project-view="corte_l">Corte L</button>
+              <button type="button" class="project-view-tab-btn" data-project-view="corte_b">Corte B</button>
+              <button type="button" class="project-view-tab-btn" data-project-view="planta">Planta</button>
+              <button type="button" class="project-view-tab-btn" data-project-view="despiece">Despiece</button>
+            </div>
+            <div id="project-draw2d-meta">Vista: corte_l</div>
+            <div id="project-draw2d-canvas"></div>
+          </article>
+
+          <article class="visual-card visual-pane" data-visual-pane="3d">
+            <div class="visual-head">
+              <h3>Modelo 3D</h3>
+            </div>
+            <div class="actions">
+              <label><input type="checkbox" id="layer-concrete" checked /> Concreto</label>
+              <label><input type="checkbox" id="layer-rebar" checked /> Acero</label>
+              <label><input type="checkbox" id="draw3d-highlight-clash" checked /> Interferencias</label>
+              <button id="btn-view-iso" type="button">ISO</button>
+              <button id="btn-view-plan" type="button">Planta</button>
+              <button id="btn-view-corte-l" type="button">Corte L</button>
+              <button id="btn-view-corte-b" type="button">Corte B</button>
+              <button id="btn-draw3d-isolate" type="button">Aislar</button>
+              <button id="btn-draw3d-reset" type="button">Reset</button>
+              <button id="btn-draw3d-zoom-selected" type="button">Zoom</button>
+            </div>
+            <details class="advanced-3d">
+              <summary>Filtros y cortes avanzados</summary>
+              <div class="actions">
+                <label>Elemento
+                  <select id="draw3d-element-filter">
+                    <option value="all">Todos</option>
+                  </select>
+                </label>
+                <label>Marca
+                  <select id="draw3d-mark-filter">
+                    <option value="all">Todas</option>
+                  </select>
+                </label>
+                <label>Diametro
+                  <select id="draw3d-diameter-filter">
+                    <option value="all">Todos</option>
+                  </select>
+                </label>
+                <label>Zona
+                  <select id="draw3d-zone-filter">
+                    <option value="all">Todas</option>
+                  </select>
+                </label>
+                <label>Rol
+                  <select id="draw3d-role-filter">
+                    <option value="all">Todos</option>
+                  </select>
+                </label>
+                <label>Corte X
+                  <input id="draw3d-clip-x" type="range" min="0" max="100" step="1" value="100" />
+                  <span id="draw3d-clip-x-m">- m</span>
+                </label>
+                <label>Corte Y
+                  <input id="draw3d-clip-y" type="range" min="0" max="100" step="1" value="100" />
+                  <span id="draw3d-clip-y-m">- m</span>
+                </label>
+                <label>Corte Z
+                  <input id="draw3d-clip-z" type="range" min="0" max="100" step="1" value="100" />
+                  <span id="draw3d-clip-z-m">- m</span>
+                </label>
+              </div>
+            </details>
+            <div id="project-draw3d-canvas"></div>
+            <div id="project-draw3d-selected" class="summary-box">Selecciona una barra para ver su ficha tecnica.</div>
+            <div id="project-draw3d-summary" class="summary-box">Aun sin modelo 3D.</div>
+          </article>
+
+          <article class="visual-card visual-pane" data-visual-pane="results">
+            <div class="visual-head">
+              <h3>Resultados</h3>
+            </div>
+            <div class="results-exec-grid">
+              <div class="exec-card">
+                <div class="exec-k">Estado muro</div>
+                <div id="exec-wall-status" class="exec-v">-</div>
+              </div>
+              <div class="exec-card">
+                <div class="exec-k">Estado proyecto</div>
+                <div id="exec-project-status" class="exec-v">-</div>
+              </div>
+              <div class="exec-card">
+                <div class="exec-k">Acero total</div>
+                <div id="exec-steel-total" class="exec-v">-</div>
+              </div>
+              <div class="exec-card">
+                <div class="exec-k">Interferencias</div>
+                <div id="exec-clash-total" class="exec-v">-</div>
+              </div>
+            </div>
+            <div class="results-layout">
+              <section class="side-block">
+                <h4>Resultado Del Muro (M11)</h4>
+                <div class="status-row" id="status-row"></div>
+                <div id="issues"></div>
+                <div id="summary" class="summary-box">Aun sin evaluacion.</div>
+                <details>
+                  <summary>Analisis tecnico muro</summary>
+                  <div class="kpi-grid" id="kpi-grid"></div>
+                  <div class="subcriteria" id="subcriteria"></div>
+                  <div class="recs" id="recs"></div>
+                </details>
+              </section>
+              <section class="side-block">
+                <h4>Proyecto Integrado (M19)</h4>
+                <div id="schedule-totals"></div>
+                <div id="consistency-banner" class="issues hidden"></div>
+                <div class="status-row" id="project-status-row"></div>
+                <div id="project-recs" class="recs hidden"></div>
+                <div id="project-summary" class="summary-box">Aun sin evaluacion global.</div>
+                <details>
+                  <summary>Detalle tecnico del proyecto</summary>
+                  <div class="grid">
+                    <label>Filtro elemento
+                      <select id="schedule-element-filter">
+                        <option value="all">Todos</option>
+                        <option value="muro">Muro</option>
+                        <option value="losa">Losa</option>
+                        <option value="tapa">Tapa</option>
+                      </select>
+                    </label>
+                    <label>Filtro diametro
+                      <select id="schedule-diameter-filter">
+                        <option value="all">Todos</option>
+                      </select>
+                    </label>
+                  </div>
+                  <h5>Load Trace (M29)</h5>
+                  <div class="table-wrap">
+                    <table id="load-trace-table">
+                      <thead>
+                        <tr>
+                          <th>Modulo</th>
+                          <th>Combo M</th>
+                          <th>Combo V</th>
+                          <th>Mmax</th>
+                          <th>Vmax</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <h5>Interaction Trace (M30)</h5>
+                  <div class="table-wrap">
+                    <table id="interaction-trace-table">
+                      <thead>
+                        <tr>
+                          <th>Parametro</th>
+                          <th>Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div class="table-wrap">
+                    <table id="schedule-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Marca</th>
+                          <th>Elemento</th>
+                          <th>Caras</th>
+                          <th>Diam (mm)</th>
+                          <th>Sep (m)</th>
+                          <th>Long (m)</th>
+                          <th>Cant</th>
+                          <th>Long total (m)</th>
+                          <th>Peso total (kg)</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                  <div id="compare-summary" class="summary-box">Comparacion automatica no activa.</div>
+                </details>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      </section>
+    </main>
+    <div class="export-dock">
+      <button type="button" id="btn-pdf" class="export-btn export-btn-primary">PDF Muro</button>
+      <button id="btn-project-pdf" type="button" class="export-btn export-btn-primary">PDF Proyecto</button>
+      <button id="btn-project-dxf" type="button" class="export-btn export-btn-dark">DXF Proyecto</button>
+      <button id="btn-export-csv" type="button" class="export-btn export-btn-light">CSV Despiece</button>
+    </div>
+    <script src="/static/app.js?v=20260525-redesign11"></script>
+  </body>
+  </html>

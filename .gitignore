@@ -1,0 +1,25 @@
+﻿.venv/
+node_modules/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.DS_Store
+Thumbs.db
+
+# build/artifacts
+artifacts/
+
+# local env
+.env
+.env.*
+
+# optional reports
+wall_report.pdf
+wall_report.json
+wall_report_check.json

@@ -1,0 +1,14 @@
+{
+  "draw2d": {
+    "corte_hash": "2d4ca0571cee2c47e5bbf0ada863dc7db8eb5504025ab2bfbdfe3023ba6b5a11",
+    "planta_hash": "7f4da2e4fdb735ed5e7c5ba1f7de795f2c68d8119f5d81c894478a1765fd1022",
+    "elevacion_hash": "09792d37023892ef3c9d607114f96a8d36e62e8058e68c5d13eeaed520e04fda",
+    "legend_hash": "6c32df54d56a51c8b7ff2b6251897cde6bf4affb59f0bbd01f9ce1cce93bc5d0"
+  },
+  "draw3d": {
+    "meshes_hash": "cb3e38efbf50415bd5e53421b02497ef80a8d78141c51fb5fc00cf3d6b010607",
+    "instances_hash": "0a97a87af45859e2be5dcf3d939eba85838669921a0fee03a30c93fac39c8c4f",
+    "rebars_hash": "2354bd9c80439c2e74a624c93eaca95fa95fc6d90dedd0a2b9322d0fc1322c49"
+  }
+}
+

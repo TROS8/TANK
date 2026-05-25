@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "base_ok",
+      "norm_preset": "ACI_BASE",
+      "input": {
+        "wall_type": "longitudinal",
+        "wall_height_m": 4.0,
+        "water_height_max_m": 3.8,
+        "water_height_min_m": 0.0,
+        "panel_length_m": 6.0,
+        "thickness_m": 0.3,
+        "top_support": "libre",
+        "f_c_mpa": 28.0,
+        "fy_mpa": 420.0,
+        "cover_inner_m": 0.05,
+        "cover_outer_m": 0.05,
+        "has_lateral_fill": true,
+        "has_surcharge": false,
+        "surcharge_kpa": 0.0,
+        "ext_groundwater_height_m": 1.0,
+        "joint_spacing_m": 4.0,
+        "joint_type": "construccion",
+        "has_waterstop": true,
+        "exposure": "normal"
+      },
+      "expected": {
+        "status_global": "Cumple",
+        "criteria": {
+          "entrada": "Cumple",
+          "resistencia": "Cumple",
+          "servicio": "Cumple",
+          "durabilidad": "Cumple"
+        },
+        "m_max_abs_knm_per_m": 146.496,
+        "v_max_abs_kn_per_m": 109.872,
+        "as_vertical_req_mm2_per_m": 1645.824783,
+        "as_horizontal_req_mm2_per_m": 600.0
+      }
+    },
+    {
+      "id": "chemical_cover_fail",
+      "norm_preset": "ACI_QUIMICO",
+      "input": {
+        "wall_type": "longitudinal",
+        "wall_height_m": 4.0,
+        "water_height_max_m": 3.8,
+        "water_height_min_m": 0.0,
+        "panel_length_m": 6.0,
+        "thickness_m": 0.3,
+        "top_support": "libre",
+        "f_c_mpa": 28.0,
+        "fy_mpa": 420.0,
+        "cover_inner_m": 0.04,
+        "cover_outer_m": 0.04,
+        "has_lateral_fill": true,
+        "has_surcharge": false,
+        "surcharge_kpa": 0.0,
+        "ext_groundwater_height_m": 1.0,
+        "joint_spacing_m": 4.0,
+        "joint_type": "construccion",
+        "has_waterstop": true,
+        "exposure": "quimica"
+      },
+      "expected": {
+        "status_global": "No cumple",
+        "criteria": {
+          "entrada": "No cumple",
+          "resistencia": "Cumple",
+          "servicio": "No cumple",
+          "durabilidad": "No cumple"
+        },
+        "m_max_abs_knm_per_m": 146.496,
+        "v_max_abs_kn_per_m": 109.872,
+        "as_vertical_req_mm2_per_m": 1574.756353,
+        "as_horizontal_req_mm2_per_m": 660.0
+      }
+    },
+    {
+      "id": "expansion_no_waterstop",
+      "norm_preset": "ACI_SEVERO",
+      "input": {
+        "wall_type": "longitudinal",
+        "wall_height_m": 4.0,
+        "water_height_max_m": 3.8,
+        "water_height_min_m": 0.0,
+        "panel_length_m": 6.0,
+        "thickness_m": 0.3,
+        "top_support": "libre",
+        "f_c_mpa": 28.0,
+        "fy_mpa": 420.0,
+        "cover_inner_m": 0.06,
+        "cover_outer_m": 0.06,
+        "has_lateral_fill": true,
+        "has_surcharge": true,
+        "surcharge_kpa": 12.0,
+        "ext_groundwater_height_m": 1.2,
+        "joint_spacing_m": 4.0,
+        "joint_type": "expansion",
+        "has_waterstop": false,
+        "exposure": "sulfatos"
+      },
+      "expected": {
+        "status_global": "No cumple",
+        "criteria": {
+          "entrada": "No cumple",
+          "resistencia": "Cumple",
+          "servicio": "No cumple",
+          "durabilidad": "No cumple"
+        },
+        "m_max_abs_knm_per_m": 146.496,
+        "v_max_abs_kn_per_m": 109.872,
+        "as_vertical_req_mm2_per_m": 1724.098475,
+        "as_horizontal_req_mm2_per_m": 600.0
+      }
+    }
+  ]
+}
